@@ -1,120 +1,179 @@
-# Safema — La sécurité devient une culture
+# Safema — Industrial Safety & Employee Engagement
 
-Plateforme SaaS interactive de prévention des risques professionnels, de sensibilisation et d'engagement collectif en entreprise.
+> **La sécurité devient une culture.** — Together, let's make safety a culture.
 
----
+![Status](https://img.shields.io/badge/status-demonstration-087E8B) ![React](https://img.shields.io/badge/React-TypeScript-102B46) ![Interface](https://img.shields.io/badge/interface-French-087E8B)
 
-## 1. Installation et lancement
+Safema is a digital workplace safety platform designed to help industrial organizations build a proactive prevention culture. It connects employees and Health, Safety & Environment (HSE) managers through interactive training, hazard reporting, safety competitions, QR-enabled signage and awareness campaigns.
 
-Prérequis : **Node.js 18+** et **npm**.
+Developed in the context of the Sotherma safety innovation challenge, the concept is designed to be adaptable to other industrial organizations.
+
+## The problem
+
+Traditional safety communication can be passive, difficult to remember and disconnected from everyday operations. Employees need accessible instructions, opportunities to practice safe decisions and a straightforward way to report risks. HSE teams need visibility into participation and corrective actions.
+
+Safema brings these activities together in one platform, making prevention a shared responsibility rather than a purely administrative obligation.
+
+## Features and user journey
+
+### 1. Landing page
+
+The public landing page introduces the platform, its prevention objectives and its main capabilities. Visitors can explore the solution or access the interactive demonstration.
+
+![Safema landing page](docs/screenshots/landing.webp)
+
+### 2. Role-based demonstration access
+
+Two experiences are available:
+
+- **Employee:** training, QR scanning, safety reports, competitions and notifications.
+- **HSE manager:** incident review, corrective actions, zone and QR management, campaigns and performance indicators.
+
+The current demonstration allows users to select fictional profiles without credentials. This is a simulated role switch, not production authentication.
+
+![Demo access](docs/screenshots/access.webp)
+
+### 3. Employee dashboard
+
+A personalized dashboard centralizes safety points, departmental ranking, training progress, submitted reports, daily safety advice and weekly challenges. Quick actions provide access to hazard reporting and QR scanning.
+
+![Employee dashboard](docs/screenshots/dashboard.webp)
+
+### 4. Safety Learning — interactive awareness
+
+Short learning modules, quizzes and realistic scenarios help employees develop practical safety reflexes. The demonstration includes eight activities covering topics such as slips and water leaks, personal protective equipment (PPE), electrical risks, chemicals, machinery, fire evacuation, manual handling and workplace organization (5S).
+
+Employees can track completion, revisit validated activities and earn points for eligible learning achievements. Training material requires HSE approval before operational use.
+
+![Safety Learning](docs/screenshots/learning.webp)
+
+### 5. Safety Report — participatory prevention
+
+Employees can report hazards, incidents, near misses and improvement opportunities, and follow their progress. The reporting form captures the type, severity, location, department, title, description and optional photograph.
+
+![Safety reports](docs/screenshots/reports.webp)
+
+![Report form](docs/screenshots/report-form.webp)
+
+![Illustrative report attachment](docs/screenshots/report-photo.webp)
+
+A confidential reporting channel is also presented in the interface. Sensitive reports should be reviewed by authorized HSE personnel, with appropriate privacy protections and fair review procedures in production.
+
+The intended workflow is:
+
+```mermaid
+flowchart LR
+    A[Employee identifies risk] --> B[Submit report]
+    B --> C[HSE review]
+    C --> D[Assign corrective action]
+    D --> E[Track resolution]
+    E --> F[Close and notify]
+```
+
+Safema does not replace emergency alarms or established emergency response procedures.
+
+### 6. Safety League — collective competition
+
+Departments participate in a monthly challenge that recognizes preventive engagement. To account for different department sizes, the displayed ranking uses:
+
+**Normalized score = Total departmental points / Eligible departmental headcount**
+
+For example, 607 points across 14 eligible employees produces 43.4 points per employee. The interface displays rankings, participation and month-over-month progress. The proposed collective reward is extended leave for the winning department, subject to HR approval and operational needs.
+
+![Safety League](docs/screenshots/league.webp)
+
+### 7. Safety Ambassador — individual competition
+
+A complementary monthly challenge recognizes individual engagement through a podium, personal ranking and rewards. The three displayed distinctions are Champion Safema, Leader de la sécurité and Héros de la prévention. The demo displays a proposed first-place reward of 1,500 MAD.
+
+![Safety Ambassador](docs/screenshots/ambassador.webp)
+
+Competition design should reward verified preventive actions, not low incident counts or the suppression of legitimate reports. Rewards remain subject to organizational approval.
+
+### 8. Smart Safety Signage — zone-specific instructions
+
+Employees can browse industrial zones and consult their safety instructions and required PPE. Department filters and cross-department warnings make relevant precautions easier to find.
+
+Example zones include bottling lines, storage, maintenance workshops, cleaning areas, loading areas, electrical rooms and administrative offices.
+
+![Safety instructions by zone](docs/screenshots/zones.webp)
+
+### 9. QR code scanning
+
+The QR-enabled signage concept connects physical workplaces to digital safety information. Employees scan a zone's QR code to access its instructions, required PPE and relevant precautions. A cross-department warning can prompt additional awareness when visiting an unfamiliar area.
+
+```mermaid
+flowchart LR
+    A[Physical zone signage] --> B[Scan QR code]
+    B --> C[Identify zone]
+    C --> D[Display safety instructions]
+    D --> E[Acknowledge precautions]
+    D --> F[Report a hazard]
+```
+
+QR scanning is an information and awareness mechanism, not authorization to enter restricted areas. Printed codes must be linked to valid zone records.
+
+### 10. Safety awareness campaigns
+
+The campaign concept allows HSE teams to organize thematic awareness initiatives, communicate preventive messages and encourage participation through learning activities and challenges. Examples include PPE awareness, electrical safety and slip prevention.
+
+Campaign effectiveness can be evaluated through participation, activity completion and feedback rather than assuming that exposure alone changes behavior.
+
+### 11. HSE management and analytics
+
+The HSE experience is designed to centralize incident review, corrective-action assignment and follow-up, QR signage management, campaigns and performance indicators.
+
+| Indicator | Purpose |
+|---|---|
+| Participation rate | Measure employee involvement |
+| Training completion rate | Track learning engagement |
+| Submitted and reviewed reports | Monitor reporting activity |
+| Corrective-action closure rate | Track resolution progress |
+| Average resolution time | Evaluate responsiveness |
+
+## Technology stack
+
+The project design uses the following frontend stack (confirm exact dependencies against the repository's `package.json`):
+
+| Technology | Role |
+|---|---|
+| React + TypeScript | User interface and typed application logic |
+| Vite | Development and build tooling |
+| Tailwind CSS | Responsive styling |
+| React Router | Navigation |
+| Zustand | Application state |
+| Lucide | Interface icons |
+| Recharts | Analytics visualizations |
+| Framer Motion | Interface animations |
+| html5-qrcode / qrcode.react | Proposed QR scanning and generation libraries |
+| LocalStorage | Demonstration data persistence |
+
+## Getting started
+
+For a standard Vite-based project, run the following commands from the application repository root after installing Node.js and npm:
 
 ```bash
 npm install
 npm run dev
 ```
 
-L'application démarre immédiatement en mode démonstration sans aucune variable d'environnement ni base de données externe.
+Open the local URL printed by Vite. To create and preview a production build, if the corresponding scripts are present:
 
-### Commandes disponibles
-
-- `npm run dev` : Lance le serveur de développement Vite.
-- `npm run build` : Vérifie le typage TypeScript (`tsc -b`) et génère le build de production (`vite build`).
-- `npm run lint` : Exécute le linter (`oxlint`).
-- `npm run preview` : Prévisualise le build de production en local.
-
----
-
-## 2. Architecture du projet
-
-```text
-safema/
-├── public/assets/
-│   ├── branding/          # Logo officiel Safema
-│   ├── hero/              # Photographie de l'en-tête d'accueil
-│   └── zones/             # Visuels des zones industrielles
-├── src/
-│   ├── app/router.tsx     # Routes publiques, collaborateur et HSE + gardes démo
-│   ├── components/
-│   │   ├── layout/        # EmployeeLayout et HseLayout (sidebar + nav mobile)
-│   │   └── ui/            # Composants réutilisables (Button, Card, Modal, Toast...)
-│   ├── data/seed.ts       # Jeu de données réaliste en français
-│   ├── lib/labels.ts      # Libellés FR, barème, parseur QR et compression image
-│   ├── pages/
-│   │   ├── public/        # LandingPage, LoginPage, ZonePublicPage (/zones/:id)
-│   │   ├── employee/      # Dashboard, Formation, Signalements, League, Scanner QR...
-│   │   └── hse/           # Pilotage HSE, Signalements, Actions, Signalétique QR, Stats...
-│   ├── repositories/
-│   │   ├── interfaces/    # Contrat asynchrone ISafemaRepository
-│   │   └── local/         # Implémentation LocalStorage (LocalSafemaRepository)
-│   ├── stores/            # Store Zustand (useSafemaStore.ts)
-│   └── types/             # Interfaces TypeScript strictes
-└── README.md
+```bash
+npm run build
+npm run preview
 ```
 
----
+The README package contains documentation and screenshots, not the application source code. Copy `README.md` and the `docs/screenshots/` directory into your application repository to preserve image links.
 
-## 3. Comptes de démonstration disponibles
+## Demonstration scope and production roadmap
 
-Aucun mot de passe n'est requis sur `/login`. Un sélecteur rapide dans la barre latérale/supérieure permet de basculer à tout moment entre les deux espaces :
+The current interface explicitly identifies itself as a local-data demonstration. Changes are stored in the browser; real authentication, server-side authorization and multi-device synchronization are not established by the screenshots.
 
-- **Espace collaborateur** :
-  - *Karim Benali* (Département Production, `SFM-1042`) — profil par défaut
-  - *Amina Ziani* (Département Maintenance, `SFM-1088`)
-  - *Mehdi Kettani* (Département Logistique, `SFM-1104`)
-  - *Sara Ouazzani* (Département Qualité, `SFM-1129`)
-  - *Tariq Fassi* (Département Administration, `SFM-1155`)
-- **Espace responsable HSE** :
-  - *Nadia El Mansouri* (Responsable HSE, `HSE-0012`)
+Before operational deployment, priorities include secure authentication and role-based access, a persistent shared database, confidential-report access controls and audit trails, HSE validation of safety content, functional QR signage verification, and pilot testing with real users. Supabase Auth and row-level security are potential implementation options, not confirmed deployed services.
+
+The supplied screenshots show the employee experience through zone instructions; QR scanning, campaigns and detailed HSE screens are described from the project concept and role-access interface, not independently verified through live testing. Some screenshots also show missing image thumbnails from the demonstration build.
 
 ---
 
-## 4. Signalétique QR & Scanner interactif
-
-- **Génération et impression (`/hse/signage`)** : Chaque zone industrielle possède un QR code unique pointant vers `/zones/:id`, généré via `qrcode.react`. Le responsable HSE peut modifier les consignes d'une zone, télécharger le QR code en PNG ou imprimer un panneau haute visibilité prêt à afficher.
-- **Scanner QR (`/app/scan`)** : Propulsé par `html5-qrcode`, le scanner accepte :
-  1. La caméra du smartphone ou la webcam de l'ordinateur.
-  2. L'importation d'une image contenant un QR code (solution de repli sans caméra).
-  3. Un accès rapide de simulation pour les démonstrations devant jury.
-- **Sécurité des URL scannées** : Seuls les codes correspondant à une zone Safema enregistrée (`/zones/:id`) sont ouverts ; les liens externes arbitraires sont rejetés avec un message explicite.
-
-### Prérequis d'accès à la caméra
-
-Les navigateurs modernes exigent un contexte sécurisé pour accéder à la caméra :
-- `http://localhost` en développement local, ou
-- **HTTPS** pour une démonstration multi-appareils sur smartphone.
-
----
-
-## 5. Scénario complet de démonstration jury
-
-1. Ouvrir la page d'accueil `/` et cliquer sur **Accéder à la démonstration**.
-2. Entrer dans l'**Espace collaborateur** (*Karim Benali — Production*).
-3. Compléter la simulation **« Fuite d'eau près d'une machine »** dans **Formation** et observer le gain de points (+15 pts).
-4. Aller dans **Scanner un QR code** (`/app/scan`) et scanner (ou importer/simuler) le QR code d'une zone d'un autre département (ex. *Zone de stockage — Logistique* ou *Atelier de maintenance*).
-5. Constater l'affichage de l'alerte inter-départements : *« Vous entrez dans une zone différente de votre département habituel... »*.
-6. Cliquer sur **« J'ai pris connaissance des consignes »** puis sur **« Signaler un danger »**.
-7. Soumettre un signalement (ex. fuite d'eau / risque de glissade) avec description et photo optionnelle.
-8. Cliquer sur **« Basculer vers Espace HSE »**.
-9. Consulter la notification HSE, ouvrir le signalement, assigner une action corrective, puis cliquer sur **« Résoudre et valider »**.
-10. Revenir sur l'**Espace collaborateur** et vérifier la mise à jour du statut, des points (+30 pts / +50 pts), des notifications et du classement dans **Safety League**.
-11. Le bouton **« Réinitialiser »** en haut de l'interface permet de restaurer les données initiales à tout moment.
-
----
-
-## 6. Limites du stockage local (LocalStorage)
-
-Dans cette version MVP sans backend, toutes les données (signalements, photos compressées, points, actions correctives, notifications) sont stockées dans le `localStorage` du navigateur :
-- Les modifications persistent après rafraîchissement de la page sur le même navigateur.
-- Les données ne sont pas synchronisées entre deux navigateurs ou appareils différents.
-- Une image très volumineuse est automatiquement redimensionnée avant sauvegarde pour préserver le quota du navigateur.
-
----
-
-## 7. Évolution vers Supabase (Production)
-
-La couche d'accès aux données est isolée derrière l'interface asynchrone `ISafemaRepository` (`src/repositories/interfaces/ISafemaRepository.ts`). Pour passer en production :
-1. Implémenter `SupabaseSafemaRepository` avec les mêmes méthodes asynchrones.
-2. Activer **Supabase Auth** pour l'authentification réelle des collaborateurs.
-3. Utiliser **PostgreSQL + Row Level Security (RLS)** pour l'isolation des rôles et départements.
-4. Utiliser **Supabase Storage** pour les photos de signalements et **Supabase Realtime** pour les notifications et tableaux de bord temps réel.
-5. Faire valider l'ensemble des contenus sécurité par le service HSE avant mise en production.
+**Safema — Sensibiliser. Engager. Prévenir.**
